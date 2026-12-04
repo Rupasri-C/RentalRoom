@@ -36,7 +36,7 @@ function Register() {
         <input type="password" id="password" required placeholder="Enter your password" 
         name="password" onChange={handlechange}></input><br></br>
 
-        <button type="submit">Submit</button>
+        <button type="submit">submit</button>
         </form>
         </div>
      );
