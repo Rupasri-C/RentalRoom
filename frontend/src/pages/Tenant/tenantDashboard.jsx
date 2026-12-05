@@ -29,7 +29,7 @@ function TenantDashboard() {
         <div>
             <h1>Tenant Dashboard</h1>
 
-            <form onSubmit={handleSearch(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)}>
                 <label htmlFor="location">Location</label><br></br>
                 <input type="text" placeholder="Enter Location" {...register("location")} /><br></br>
                 <p>{errors.location?.message}</p>
