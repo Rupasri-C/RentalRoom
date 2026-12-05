@@ -22,6 +22,7 @@ function Login() {
     const handleSubmit=async (e)=>{
         e.preventDefault();
         console.log(LoginData);
+        console.log("Selected Role:", LoginData.role);
         if(LoginData.role==="tenant"){
             navigate("/tenantDashboard")
         }else if(LoginData.role==="owner"){
