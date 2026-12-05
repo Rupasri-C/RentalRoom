@@ -6,7 +6,8 @@ function Register() {
     const [formData,setFormData]=useState({
         name:"",
         email:"",
-        password:""
+        password:"",
+        role:""
     })
 
     const handlechange=(e)=>{
@@ -19,6 +20,7 @@ function Register() {
     const handleSubmit=(e)=>{
         e.preventDefault();
         console.log(formData);
+        navigate('/login');
     }
     return ( 
         <div>
@@ -35,6 +37,13 @@ function Register() {
         <label htmlFor="password">Password</label><br></br>
         <input type="password" id="password" required placeholder="Enter your password" 
         name="password" onChange={handlechange}></input><br></br>
+
+        <label htmlFor="role">Role</label><br></br>
+        <select name="role" onChange={handlechange}>
+            <option value="">Select role</option>
+            <option value="tenant">Tenant</option>
+            <option value="owner">Owner</option>
+        </select><br></br>
 
         <button type="submit">submit</button>
         </form>
