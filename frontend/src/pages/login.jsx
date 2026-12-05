@@ -21,12 +21,15 @@ function Login() {
 
     const handleSubmit=async (e)=>{
         e.preventDefault();
-        if(LoginData.role==="Tenant"){
-            navigate("./Tenant/tenantDashboard")
-        }else if(LoginData.role==="Owner"){
-            navigate("./Owner/ownerDashboard")
-        }
         console.log(LoginData);
+        if(LoginData.role==="tenant"){
+            navigate("/tenantDashboard")
+        }else if(LoginData.role==="owner"){
+            navigate("/ownerDashboard")
+        }else {
+        alert("Please select a role");
+        }
+        
         
     }
     return (
@@ -34,7 +37,7 @@ function Login() {
             <form onSubmit={handleSubmit}>
                 <label htmlFor="email">email</label><br></br>
                 <input type="email" id="email" required placeholder="Enter your email" 
-                name="ëmail" onChange={handleChange}/><br></br>
+                name="email" onChange={handleChange}/><br></br>
 
                 <label htmlFor="password">Password</label><br></br>
                 <input type="password" id="password" required placeholder="Enter your password" 

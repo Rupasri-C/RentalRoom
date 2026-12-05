@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {BrowserRouter, Routes, Route} from "react-router-dom"
 
 import Register from "./pages/register"
@@ -7,13 +6,6 @@ import OwnerDashboard from "./pages/Owner/ownerDashboard"
 import TenantDashboard from "./pages/Tenant/tenantDashboard"
 
 function App() {
-  const[email,setEmail]=useState("");
-  const[password,setPassword]=useState("");
-
-  const handleSubmit=(e)=>{
-    e.preventDefault();
-    console.log(email,password);
-  }
   return (
     <BrowserRouter>
         <Routes>
