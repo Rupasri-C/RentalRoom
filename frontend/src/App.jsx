@@ -19,8 +19,8 @@ function App() {
         <Routes>
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="./Owner/ownerDashboard" element={<ÖwnerDashboard />} />
-          <Route path="./Tenant/tenantDashboard" element={<TenantDashboard />} />
+          <Route path="/ownerDashboard" element={<OwnerDashboard />} />
+          <Route path="/tenantDashboard" element={<TenantDashboard />} />
         </Routes>
     </BrowserRouter>
     );

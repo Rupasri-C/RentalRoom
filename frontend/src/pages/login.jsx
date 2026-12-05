@@ -6,7 +6,8 @@ function Login() {
 
     const [LoginData,setLoginData]=useState({
         email:"",
-        password:""
+        password:"",
+        role:""
     })
 
     const navigate=useNavigate();
@@ -18,8 +19,13 @@ function Login() {
         })
     }
 
-    const handleSubmit=(e)=>{
+    const handleSubmit=async (e)=>{
         e.preventDefault();
+        if(LoginData.role==="Tenant"){
+            navigate("./Tenant/tenantDashboard")
+        }else if(LoginData.role==="Owner"){
+            navigate("./Owner/ownerDashboard")
+        }
         console.log(LoginData);
         
     }
@@ -33,6 +39,13 @@ function Login() {
                 <label htmlFor="password">Password</label><br></br>
                 <input type="password" id="password" required placeholder="Enter your password" 
                 name="password" onChange={handleChange}/><br></br>
+
+                <label>Role</label><br />
+                <select name="role" onChange={handleChange}>
+                    <option value="">Select role</option>
+                    <option value="tenant">Tenant</option>
+                    <option value="owner">Owner</option>
+                </select><br></br>
 
                 <button type="submit">Submit</button>
             </form>
