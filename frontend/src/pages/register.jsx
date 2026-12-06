@@ -1,9 +1,7 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { registerschema } from "../components/registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axios from "axios";
 import API from "../components/api";
 
 function Register() {
@@ -11,35 +9,22 @@ function Register() {
 
     const {register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(registerschema)})
 
-    const [formData,setFormData]=useState({
-        name:"",
-        email:"",
-        password:"",
-        role:""
-    })
-
-    const handlechange=(e)=>{
-        setFormData({
-            ...formData,
-            [e.target.name]:e.target.value
-        })
-    }
-
     //const handleSubmit=(e)=>{
     const onSubmit = async (data) => {
-        console.log(data);
-        try{
-            const response= await API.post("/api/auth/register",data)
-            if(response.data.success===true){
-                alert("Register success")
-                navigate("/login",{
-                    state:data
-                })
-            }
-        }catch(error){
-            console.log(error.response?.data || error.message);
-         }      
+    console.log(data);
+
+    try {
+        const response = await API.post("/api/auth/register", data);
+
+        if (response.status === 201) {
+            alert("Register success");
+            navigate("/login");
+        }
+
+    } catch (error) {
+        console.log(error.response?.data || error.message);
     }
+};
 
 
     return ( 

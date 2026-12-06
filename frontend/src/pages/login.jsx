@@ -1,60 +1,70 @@
-import { useNavigate } from 'react-router-dom';
-import { useState } from 'react'
-import { useLocation ,useNavigation} from 'react-router-dom'
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import API from "../components/api";
+
 function Login() {
-    const location=useLocation();
 
-    const [LoginData,setLoginData]=useState({
-        email:"",
-        password:"",
-        role:""
-    })
+    const navigate = useNavigate();
 
-    const navigate=useNavigate();
+    const [LoginData, setLoginData] = useState({
+        email: "",
+        password: ""
+    });
 
-    const handleChange=(e)=>{
+    const handleChange = (e) => {
         setLoginData({
             ...LoginData,
-            [e.target.name]:e.target.value
-        })
-    }
+            [e.target.name]: e.target.value
+        });
+    };
 
-    const handleSubmit=async (e)=>{
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(LoginData);
-        console.log("Selected Role:", LoginData.role);
-        if(LoginData.role==="tenant"){
-            navigate("/tenantDashboard")
-        }else if(LoginData.role==="owner"){
-            navigate("/ownerDashboard")
-        }else {
-        alert("Please select a role");
+
+        try {
+            const response = await API.post("/api/auth/login", LoginData);
+
+            if (response.data.success === true) {
+
+                alert("Login successful");
+
+                localStorage.setItem("token", response.data.token);
+
+                const role = response.data.user.role;
+
+                if (role === "tenant") {
+                    navigate("/tenantDashboard");
+                }
+                else if (role === "owner") {
+                    navigate("/ownerDashboard");
+                }
+            }
+
+        } catch (error) {
+            alert("Login failed");
+            console.log(error.response?.data || error.message);
         }
-        
-        
-    }
+    };
+
     return (
         <div>
+            <h1>Login Page</h1>
+
             <form onSubmit={handleSubmit}>
-                <label htmlFor="email">email</label><br></br>
-                <input type="email" id="email" required placeholder="Enter your email" 
-                name="email" onChange={handleChange}/><br></br>
 
-                <label htmlFor="password">Password</label><br></br>
-                <input type="password" id="password" required placeholder="Enter your password" 
-                name="password" onChange={handleChange}/><br></br>
+                <label>Email</label><br />
+                <input type="email" name="email" placeholder="Enter your email" 
+                onChange={handleChange} required /><br />
 
-                <label>Role</label><br />
-                <select name="role" onChange={handleChange}>
-                    <option value="">Select role</option>
-                    <option value="tenant">Tenant</option>
-                    <option value="owner">Owner</option>
-                </select><br></br>
+                <label>Password</label><br />
+                <input type="password" name="password" placeholder="Enter your password" 
+                onChange={handleChange} required /><br />
 
-                <button type="submit">Submit</button>
+                <button type="submit">Login</button>
+
             </form>
         </div>
-      );
-    }
+    );
+}
 
 export default Login;
