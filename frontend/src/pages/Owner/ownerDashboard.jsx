@@ -23,7 +23,7 @@ function OwnerDashboard() {
             <form onSubmit={handleSubmit(onSubmit)}>
 
                 <label htmlFor="location">Location</label><br></br>
-                <input type="text" placeholder="Enter Location" {...register("location")} /><br></br>
+                <input type="text" placeholder="Enter location" {...register("location")} /><br></br>
                 <p>{errors.location?.message}</p>
 
                 <label htmlFor="rentPerDay">Rent Per Day</label><br></br>
