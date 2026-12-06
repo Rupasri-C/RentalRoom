@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { registerschema } from "../components/registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
+import API from "../components/api";
 
 function Register() {
     const navigate=useNavigate();
@@ -24,10 +26,22 @@ function Register() {
     }
 
     //const handleSubmit=(e)=>{
-    const onSubmit=async (data)=>{
+    const onSubmit = async (data) => {
         console.log(data);
-        navigate('/login');
+        try{
+            const response= await API.post("/api/auth/register",data)
+            if(response.data.success===true){
+                alert("Register success")
+                navigate("/login",{
+                    state:data
+                })
+            }
+        }catch(error){
+            console.log(error.response?.data || error.message);
+         }      
     }
+
+
     return ( 
         <div>
         <h1>Register Page</h1>
