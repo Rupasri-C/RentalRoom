@@ -47,20 +47,28 @@ function Login() {
     };
 
     return (
-        <div>
-            <h1>Login Page</h1>
+       <div className="min-h-screen flex flex-col items-center justify-center bg-blue-100">
+
+            <h2 className="text-blue-500 text-4xl font-bold mb-8 mt-4 underline">
+                Login</h2>
+
 
             <form onSubmit={handleSubmit}>
 
-                <label>Email</label><br />
-                <input type="email" name="email" placeholder="Enter your email" 
-                onChange={handleChange} required /><br />
+                <label htmlFor="email" className="font-bold text-xl">Email</label>
+                <input  type="email" required placeholder="Enter your email" name="email" value={Logindata.email}
+                    onChange={handlechange} className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 
+                    placeholder-pink-500"/>
 
-                <label>Password</label><br />
-                <input type="password" name="password" placeholder="Enter your password" 
-                onChange={handleChange} required /><br />
 
-                <button type="submit">Login</button>
+                <label htmlFor="password" className="font-bold text-xl">Password</label>
+                <input type="password" required placeholder="Enter your password" name="password"  value={Logindata.password}
+                    onChange={handlechange}  className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 
+                    placeholder-pink-500"/>
+
+
+                <button  type="submit"  className="bg-teal-600 text-white p-3 rounded-md hover:bg-teal-700 font-bold mt-3">
+                    Login</button>
 
             </form>
         </div>
